@@ -151,13 +151,16 @@ function renderTable() {
 
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
-    editBtn.textContent = 'Edit';
+    editBtn.className = 'icon-btn';
+    editBtn.title = 'Edit';
+    editBtn.innerHTML = '<span aria-hidden="true">✏️</span>';
     editBtn.addEventListener('click', () => startEditCase(item.id));
 
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
-    deleteBtn.textContent = 'Delete';
-    deleteBtn.className = 'delete-btn';
+    deleteBtn.className = 'icon-btn delete-btn';
+    deleteBtn.title = 'Delete';
+    deleteBtn.innerHTML = '<span aria-hidden="true">🗑️</span>';
     deleteBtn.addEventListener('click', () => removeCase(item.id));
 
     actions.appendChild(editBtn);
