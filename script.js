@@ -69,6 +69,22 @@ function updateDashboard() {
   blockedCases.textContent = testCases.filter((item) => item.status === 'Blocked').length;
 }
 
+function generateSampleCases() {
+  const now = new Date().toISOString();
+  return [
+    { id: 'TC-001', title: 'Login Test', description: 'Verify user can log in with valid credentials.', priority: 'High', status: 'Passed', updatedAt: now },
+    { id: 'TC-002', title: 'Logout Test', description: 'Verify user can log out successfully.', priority: 'Low', status: 'Ready', updatedAt: now },
+    { id: 'TC-003', title: 'Registration Test', description: 'Verify new user registration flow.', priority: 'High', status: 'Failed', updatedAt: now },
+    { id: 'TC-004', title: 'Password Reset Test', description: 'Verify password reset email and flow.', priority: 'Medium', status: 'Draft', updatedAt: now },
+    { id: 'TC-005', title: 'Profile Update Test', description: 'Verify profile fields can be updated.', priority: 'Low', status: 'Passed', updatedAt: now },
+    { id: 'TC-006', title: 'Search Functionality Test', description: 'Verify product search returns relevant results.', priority: 'Medium', status: 'Ready', updatedAt: now },
+    { id: 'TC-007', title: 'Add to Cart Test', description: 'Verify items can be added to cart and quantities adjusted.', priority: 'High', status: 'Failed', updatedAt: now },
+    { id: 'TC-008', title: 'Checkout Flow Test', description: 'Verify complete checkout process with payment.', priority: 'High', status: 'Blocked', updatedAt: now },
+    { id: 'TC-009', title: 'API Integration Test', description: 'Verify backend API integration and response handling.', priority: 'Medium', status: 'Ready', updatedAt: now },
+    { id: 'TC-010', title: 'Performance Smoke Test', description: 'Basic performance check under light load.', priority: 'Low', status: 'Draft', updatedAt: now },
+  ];
+}
+
 function formatCsvValue(value) {
   if (value == null) return '';
   if (typeof value === 'string' && /[",\n]/.test(value)) {
@@ -240,6 +256,10 @@ function handleFormSubmit(event) {
 
 function initialize() {
   testCases = getSavedCases();
+  if (!testCases || testCases.length === 0) {
+    testCases = generateSampleCases();
+    saveCases();
+  }
   updateDashboard();
   renderTable();
 }
