@@ -10,40 +10,61 @@
     <div class="app-shell">
       <header class="app-header">
         <div>
-          <p class="eyebrow">Quality Management</p>
+          <p class="eyebrow">QA Command Center</p>
           <h1>Test Case Management</h1>
           <p class="description">
-            Create, track, update, and export test cases with priorities, status,
-            filters, and browser storage.
+            Maintain test cases, validate quality, and track status from draft to release.
           </p>
         </div>
-        <button id="exportCsvBtn" class="btn btn-primary">Export CSV</button>
+        <button id="exportCsvBtn" class="btn btn-primary btn-large">
+          <span class="btn-icon">📤</span>
+          Export CSV
+        </button>
       </header>
 
       <section class="dashboard-grid" aria-label="Dashboard summary">
-        <article class="dashboard-card">
-          <span>Total</span>
+        <article class="dashboard-card card-gradient-blue">
+          <div class="card-title">
+            <span>Total</span>
+            <span class="card-icon">🧾</span>
+          </div>
           <strong id="totalCases">0</strong>
+          <p>All test cases currently in your QA backlog.</p>
         </article>
-        <article class="dashboard-card">
-          <span>Passed</span>
+        <article class="dashboard-card card-gradient-green">
+          <div class="card-title">
+            <span>Passed</span>
+            <span class="card-icon">✅</span>
+          </div>
           <strong id="passedCases">0</strong>
+          <p>Verified test cases that are ready to ship.</p>
         </article>
-        <article class="dashboard-card">
-          <span>Failed</span>
+        <article class="dashboard-card card-gradient-red">
+          <div class="card-title">
+            <span>Failed</span>
+            <span class="card-icon">⚠️</span>
+          </div>
           <strong id="failedCases">0</strong>
+          <p>Cases that need attention from the QA team.</p>
         </article>
-        <article class="dashboard-card">
-          <span>Blocked</span>
+        <article class="dashboard-card card-gradient-gold">
+          <div class="card-title">
+            <span>Blocked</span>
+            <span class="card-icon">⛔</span>
+          </div>
           <strong id="blockedCases">0</strong>
+          <p>Blocked cases waiting on external dependencies.</p>
         </article>
       </section>
 
       <main class="main-layout">
         <section class="panel panel-form" aria-labelledby="formHeading">
-          <div class="panel-header">
-            <h2 id="formHeading">Add / Edit Test Case</h2>
-            <p class="panel-note">Enter the details and save to add a test case.</p>
+          <div class="panel-header panel-header-strong">
+            <div class="panel-heading-icon">🛠️</div>
+            <div>
+              <h2 id="formHeading">Add / Edit Test Case</h2>
+              <p class="panel-note">Use this form to create or update a test case entry quickly.</p>
+            </div>
           </div>
 
           <form id="caseForm" class="form-grid">
@@ -53,28 +74,39 @@
             <label for="title">Title</label>
             <input type="text" id="title" name="title" required placeholder="Login validation" />
 
-            <label for="priority">Priority</label>
-            <select id="priority" name="priority" required>
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Low">Low</option>
-            </select>
-
-            <label for="status">Status</label>
-            <select id="status" name="status" required>
-              <option value="Draft">Draft</option>
-              <option value="Ready">Ready</option>
-              <option value="Passed">Passed</option>
-              <option value="Failed">Failed</option>
-              <option value="Blocked">Blocked</option>
-            </select>
+            <div class="two-column-grid">
+              <div>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div>
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                  <option value="Draft">Draft</option>
+                  <option value="Ready">Ready</option>
+                  <option value="Passed">Passed</option>
+                  <option value="Failed">Failed</option>
+                  <option value="Blocked">Blocked</option>
+                </select>
+              </div>
+            </div>
 
             <label for="description">Description</label>
             <textarea id="description" name="description" rows="4" placeholder="Describe the test objective..."></textarea>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="saveBtn">Save Test Case</button>
-              <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+              <button type="submit" class="btn btn-primary btn-full" id="saveBtn">
+                <span class="btn-icon">💾</span>
+                Save Test Case
+              </button>
+              <button type="button" class="btn btn-secondary btn-full" id="clearBtn">
+                <span class="btn-icon">🧹</span>
+                Clear
+              </button>
             </div>
           </form>
         </section>
@@ -83,7 +115,7 @@
           <div class="table-toolbar">
             <div>
               <h2 id="tableHeading">Test Cases</h2>
-              <p class="panel-note">Search and filter test case records in real time.</p>
+              <p class="panel-note">Search, filter, and manage your QA cases with a single dashboard.</p>
             </div>
             <div class="filter-group">
               <input id="searchInput" type="search" placeholder="Search by ID or Title" aria-label="Search test cases" />
