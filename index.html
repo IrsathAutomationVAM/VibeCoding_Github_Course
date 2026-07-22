@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Case Management System</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Quality Management</p>
+          <h1>Test Case Management</h1>
+          <p class="description">
+            Create, track, update, and export test cases with priorities, status,
+            filters, and browser storage.
+          </p>
+        </div>
+        <button id="exportCsvBtn" class="btn btn-primary">Export CSV</button>
+      </header>
+
+      <section class="dashboard-grid" aria-label="Dashboard summary">
+        <article class="dashboard-card">
+          <span>Total</span>
+          <strong id="totalCases">0</strong>
+        </article>
+        <article class="dashboard-card">
+          <span>Passed</span>
+          <strong id="passedCases">0</strong>
+        </article>
+        <article class="dashboard-card">
+          <span>Failed</span>
+          <strong id="failedCases">0</strong>
+        </article>
+        <article class="dashboard-card">
+          <span>Blocked</span>
+          <strong id="blockedCases">0</strong>
+        </article>
+      </section>
+
+      <main class="main-layout">
+        <section class="panel panel-form" aria-labelledby="formHeading">
+          <div class="panel-header">
+            <h2 id="formHeading">Add / Edit Test Case</h2>
+            <p class="panel-note">Enter the details and save to add a test case.</p>
+          </div>
+
+          <form id="caseForm" class="form-grid">
+            <label for="caseId">Test Case ID</label>
+            <input type="text" id="caseId" name="caseId" required placeholder="TC-001" />
+
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" required placeholder="Login validation" />
+
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority" required>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="Draft">Draft</option>
+              <option value="Ready">Ready</option>
+              <option value="Passed">Passed</option>
+              <option value="Failed">Failed</option>
+              <option value="Blocked">Blocked</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" placeholder="Describe the test objective..."></textarea>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="saveBtn">Save Test Case</button>
+              <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel-table" aria-labelledby="tableHeading">
+          <div class="table-toolbar">
+            <div>
+              <h2 id="tableHeading">Test Cases</h2>
+              <p class="panel-note">Search and filter test case records in real time.</p>
+            </div>
+            <div class="filter-group">
+              <input id="searchInput" type="search" placeholder="Search by ID or Title" aria-label="Search test cases" />
+              <select id="filterPriority">
+                <option value="All">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <select id="filterStatus">
+                <option value="All">All Status</option>
+                <option value="Draft">Draft</option>
+                <option value="Ready">Ready</option>
+                <option value="Passed">Passed</option>
+                <option value="Failed">Failed</option>
+                <option value="Blocked">Blocked</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table id="caseTable">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
